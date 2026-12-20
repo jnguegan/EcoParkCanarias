@@ -106,7 +106,7 @@ def logo_emblem_svg():
 
 
 def emblem(color=GOLD, size=None, cls="emblem"):
-    return f'<img class="{cls}" src="/assets/logo-emblem.svg" alt="" width="64" height="64">'
+    return f'<img class="{cls}" src="/assets/logo-emblem.png" alt="" width="64" height="64">'
 
 
 def favicon_svg():
