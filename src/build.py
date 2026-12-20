@@ -355,7 +355,19 @@ def fig_text(lang, s):
     return f'<div class="fig-text split-text rv">{h}{ps}</div>'
 
 
-RENDER = {"figure": r_figure, "timeline": r_timeline, "hero": r_hero, "phero": r_phero, "split": r_split, "cards": r_cards, "checks": r_checks,
+def r_photos(lang, s, ui, ctx):
+    figs = []
+    for key, cap in s["items"]:
+        src = photo(key)
+        if not src:
+            continue
+        figs.append(f'<figure class="rv"><a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{E(cap)}" loading="lazy" decoding="async"></a>'
+                    f'<figcaption>{E(cap)}</figcaption></figure>')
+    note = f'<p class="map-note">{E(s["note"])}</p>' if s.get("note") else ""
+    return f'<section class="{sec_class(s)}"><div class="wrap">{head(s)}<div class="photos">{"".join(figs)}</div>{note}</div></section>'
+
+
+RENDER = {"photos": r_photos, "figure": r_figure, "timeline": r_timeline, "hero": r_hero, "phero": r_phero, "split": r_split, "cards": r_cards, "checks": r_checks,
           "tiles": r_tiles, "statement": r_statement, "notice": r_notice, "band": r_band, "fband": r_fband,
           "map": r_map, "catalogue": r_catalogue, "journal": r_journal, "gallery": r_gallery,
           "form": r_form, "legal": r_legal}
